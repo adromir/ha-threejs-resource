@@ -6,6 +6,8 @@
 
 A shared, pinned **Three.js (`0.170.0`)** Lovelace runtime resource for Home Assistant (`window.THREE`, `window.loadThreeJS()`), bundling `three.module.min.js`, `OrbitControls`, and `GLTFLoader` locally so 3D cards do not need to duplicate 800 KB+ bundles or rely on external CDNs.
 
+![Shared Three.js Resource Preview](assets/preview.png)
+
 ## Why Use This Resource?
 
 - **Single Shared Bundle**: Prevents multiple 3D cards (3D Floorplan, 3D Astronomy) from loading duplicate copies of Three.js.
