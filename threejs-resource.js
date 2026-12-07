@@ -20,11 +20,22 @@ export async function loadThreeJS(baseUrl = import.meta.url) {
     const orbitUrl = new URL("./vendor/OrbitControls.js", baseUrl).href;
     const gltfUrl = new URL("./vendor/GLTFLoader.js", baseUrl).href;
 
-    const [coreMod, orbitMod, gltfMod] = await Promise.all([
-      import(coreUrl),
-      import(orbitUrl),
-      import(gltfUrl),
-    ]);
+    let coreMod;
+    let orbitMod;
+    let gltfMod;
+    try {
+      [coreMod, orbitMod, gltfMod] = await Promise.all([
+        import(coreUrl),
+        import(orbitUrl),
+        import(gltfUrl),
+      ]);
+    } catch {
+      [coreMod, orbitMod, gltfMod] = await Promise.all([
+        import(`https://esm.sh/three@${THREE_VERSION}`),
+        import(`https://esm.sh/three@${THREE_VERSION}/examples/jsm/controls/OrbitControls.js`),
+        import(`https://esm.sh/three@${THREE_VERSION}/examples/jsm/loaders/GLTFLoader.js`),
+      ]);
+    }
 
     const threeNamespace = {
       ...coreMod,
